@@ -1,5 +1,7 @@
 # Real roots of perturbations of type-D Eulerian polynomials
 
+[Prior work and scope of the claims](PRIOR_WORK.md) · Literature update, 27 December 2026
+
 [Read the paper](TypeD.pdf) · [LaTeX source](TypeD.tex) · [Lean certificate](Certificate.lean)
 
 Research draft for independent review, 27 December 2026. The paper studies when a pair of real roots leaves the real axis as a coefficient varies.
