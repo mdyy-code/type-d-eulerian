@@ -1,0 +1,544 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=26mm,right=26mm,top=26mm,bottom=25mm,headheight=14pt,headsep=11pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\definecolor{ink}{RGB}{24,53,78}
+\definecolor{quiet}{RGB}{68,82,99}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={A real-rootedness criterion for perturbations of type-D Eulerian polynomials}]{hyperref}
+\setlength{\parskip}{2.5pt}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\makeatletter
+\def\ps@note{%
+ \def\@oddhead{\small\color{quiet}\itshape Type-D Eulerian polynomials\hfil
+ \normalfont\small\color{quiet}27 December 2026}%
+ \let\@evenhead\@oddhead
+ \def\@oddfoot{\hfil\small\color{quiet}\thepage\hfil}%
+ \let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\newcommand{\heading}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\result}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\enspace}
+\newcommand{\finish}{\unskip\nobreak\hfill\penalty50\hskip1em\hbox{}\nobreak\hfill$\square$\par}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\operatorname{des}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} A real-rootedness criterion for perturbations\\[3pt]
+of type-D Eulerian polynomials\par}
+\medskip
+{\small\color{quiet} Research draft for independent review \quad$\cdot$\quad 27 December 2026}
+\end{center}
+\begin{abstract}
+We prove interlacing for two Eulerian polynomials in a reciprocal
+coordinate, uniformly over an interval of additive perturbations.
+This gives an exact criterion for real-rootedness in a two-parameter
+family containing the descent polynomials of the two length parity
+classes of type D. The exceptional parameter interval has endpoints
+$L_n(b)$ and $2$, with $L_n(b)\to4/\pi$ for fixed $|b|\le1$. Inside this interval
+the only nonreal zeros form a simple conjugate pair on the unit circle. We also determine the maximal interval of $b$ for this criterion and give its endpoint asymptotics.
+\end{abstract}
+
+\heading{The criterion}
+
+Let $A_n(t)$ count permutations on $n$ letters by descents, with
+constant term one. Let $B_n(t)$ count signed permutations by descents,
+including a descent from zero to a negative first entry.
+For $n\ge3$, $m=\lfloor n/2\rfloor$ and $\eps=n-2m$, set
+\[
+ C_n(t)=n2^{n-1}tA_{n-1}(t),\qquad S_n(t)=(1-t)^{2m}(1+t)^\eps.
+\]
+Write $u=((1+t)/(1-t))^2$ and define polynomials in $u$ by
+$P_n(u)=B_n(t)/S_n(t)$ and $Q_n(u)=C_n(t)/S_n(t)$.
+For $|b|\le1$ let
+\[
+ F(t)= B_n(t)-\lambda C_n(t)+bS_n(t),\qquad
+ L_n(b)=\frac{P_n(0)+b}{Q_n(0)}.
+\]
+
+\result{Theorem 1.}
+For every real $|b|\le1$, the zeros of $P_n+b$ and $Q_n$ interlace
+in $[0,1]$, strictly except for a shared endpoint at $1$ when $b=-1$.
+For every real $\lambda$ for which $F$ is nonzero,
+\[
+ \boxed{\quad F\text{ has only real roots}\quad\Longleftrightarrow\quad
+           \lambda\le L_n(b)\ \text{ or }\ \lambda\ge2.\quad}
+\]
+Otherwise, for $L_n(b)<\lambda<2$, the only nonreal zeros are a
+simple conjugate pair on the unit circle.
+The zero polynomial occurs only at $(n,b,\lambda)=(3,-1,2)$.
+
+\result{Corollary 2.}
+For $n\ge3$ the polynomials $D_n^+(t)$ and $D_n^-(t)$ counting
+type-D descents on the two length parity classes have only real zeros.
+
+This recovers the type-D assertion of \cite[Conjecture~48]{DS},
+previously addressed in \cite[Theorem~F]{Bh}.
+Ma \cite{Ma} obtains half-interlacing for the unperturbed classical
+polynomials, which addresses the case $b=0$ here.
+The use of two analytic expansions and sign changes has precedents
+in \cite{Bh,Schubr}. We use paired test arguments to separate two
+sets of roots, yielding interlacing and a transition criterion for
+the entire family.
+\newpage
+\heading{Identification of the two classes}
+
+Type D consists of signed permutations with an even number of negative
+letters. Its descents are the usual internal descents together with
+$w_1+w_2<0$. The familiar formulas we need are
+\begin{equation}\label{classes}
+ D_n^++D_n^-= B_n-C_n,\qquad D_n^+-D_n^-=S_n .
+\end{equation}
+We include the reductions to specify the conventions.
+
+For the first identity, fix a signed tail $(w_2,\ldots,w_n)$ and let
+$a$ be the missing absolute value. In type B the two choices for $w_1$
+give the initial factor $t^u+t^{1+v}$ where
+$u=[a>w_2]$ and $v=[-a>w_2]$. In type D the first sign is forced and
+the factor is $t^{u+v}$. Since $v\le u$, their difference is always
+$t$. For each of the $n$ missing absolute values and each of the
+$2^{n-1}$ sign assignments, ordering the remaining letters contributes
+$A_{n-1}$. This proves the first formula.
+
+For the second, let $W$ be the type-D Coxeter group, $I$ its simple
+generators and $W_J$ the standard parabolic subgroup on $J\subseteq I$.
+Write $P_V(q)=\sum_{w\in V} q^{\ell(w)}$.
+By length-additive parabolic factorization \cite{Humphreys}, elements
+whose right descents avoid $J$ have length enumerator $P_W/P_{W_J}$.
+Expanding $1=t+(1-t)$ at each non-descent gives
+\[
+ D_n^+(t)-D_n^-(t)=
+ \sum_{J\subseteq I}t^{n-|J|}(1-t)^{|J|}
+       \left.\frac{P_W(q)}{P_{W_J}(q)}\right|_{q=-1}.
+\]
+The Poincar\'e product has one factor $[d]_q=1+\cdots+q^{d-1}$
+for each fundamental degree $d$. Type D has degrees
+$2,4,\ldots,2n-2,n$, so the order at $-1$ is $n-\eps$.
+For $|J|<n-\eps$ the quotient vanishes at $-1$. When $n$ is odd,
+a parabolic of rank $n-1$ contributes only if all its degrees are
+even. This requires deleting the far end of the long arm to obtain
+$D_{n-1}$. Indeed deleting a fork tip leaves $A_{n-1}$, and an
+internal deletion leaves a path of rank at least two or a component
+of odd D rank. For $D_3=A_3$ delete the middle vertex, giving
+$D_2=A_1\times A_1$. Here and in all odd ranks the surviving quotient
+is $[n]_q(1+q^{n-1})$ with value two. Adding the term $J=I$
+proves \eqref{classes}.
+
+\result{Power series.}
+For $|t|<1$ we use
+\begin{equation}\label{series}
+ \frac{B_n(t)}{(1-t)^{n+1}}=\sum_{j\ge0}(2j+1)^n t^j,\qquad
+ \frac{C_n(t)}{(1-t)^{n+1}}=\frac{n2^{n-1}}{1-t}
+                        \sum_{k\ge1}k^{n-1} t^k .
+\end{equation}
+These follow from the usual insertion recurrences given in Section~6,
+or by applying $2t\,d/dt+1$ and $t\,d/dt$ to geometric series.
+
+\newpage
+\heading{Paired test points}
+
+\result{Lemma 3.}
+There are points
+$0>t_{1,1}>t_{1,2}>\cdots>t_{m-1,1}>t_{m-1,2}>-1$
+such that, at $t=t_{j,r}$,
+\begin{equation}\label{sign}
+ (-1)^j B_n(t)>S_n(t),\qquad
+ (-1)^{j+r-1} C_n(t)>0 .
+\end{equation}
+
+\noindent\emph{Proof for $n\ge20$.}
+Take $s=j+\tfrac14$ for $r=1$ and $s=j+\tfrac34$ for $r=2$.
+Put $t=-\exp(-x)$, where
+\[
+ x=\begin{cases}
+ n/s & n\ge13s^2,\\
+ \pi\cot(\pi s/(n+1/2)) & n<13s^2.
+ \end{cases}
+\]
+The $x$ values decrease strictly even across the change of formula,
+since $(n+1/2)/(s+1/2)<n/s$.
+Divide all polynomials by $(1-t)^{n+1}$. The resulting term for
+$S_n$ has absolute value at most one.
+
+\result{Case 1. The power series region.}
+Assume $n\ge13s^2$. In the first series of \eqref{series}, remove a
+common positive factor. The absolute terms are then
+$u^n\exp(-xu)$ on the positive half-integers. In the second, they
+are $u^{n-1}\exp(-xu)$ on positive integers. Select $u=j+1/2$
+in the first series and $u=j+r-1$ in the second. These have the
+desired signs. In each case $u=s\pm1/4$.
+
+We show that each neighboring term has magnitude less than one fifth
+of the selected term. Write $a=n$ or $n-1$ for the exponent.
+For the following term the logarithm of the ratio is
+\[
+ a\log(1+1/u)-n/s
+ \le n\left(\log\frac{s+3/4}{s-1/4}-1/s\right)
+ \le -\frac{n}{8s^2}.
+\]
+Indeed
+\[
+ \frac1s-\log\frac{s+3/4}{s-1/4}
+ =\int_{-1/4}^{3/4}\frac{v\,dv}{s(s+v)}
+ \ge\frac1{32s}\left(\frac9{s+3/4}-\frac1{s-1/4}\right)
+ \ge\frac1{8s^2}
+\]
+as $s\ge5/4$. For the preceding term, if present, convexity of
+$1/v$ gives $\log(u/(u-1))\ge 1/(u-1/2)\ge1/(s-1/4)$.
+The logarithm of the ratio is at most
+\[
+ \frac ns-\frac{n-1}{s-1/4}
+ =-\frac{n/4-s}{s(s-1/4)}\le-\left(\frac{13}4-\frac45\right).
+\]
+Both bounds are less than $-\log 5$. Log-concavity bounds the sum
+of the two tails by less than half the selected term.
+In the first series this selected magnitude before removal of the
+common factor is $(2j+1)^n\exp(-nj/s)>2$ since
+$(2j+1)\exp(-j/s)\ge3\exp(-4/5)$ for $j\ge1$.
+This proves \eqref{sign}.
+
+\newpage
+\result{Case 2. The Fourier region.}
+Suppose $n<13s^2$ and set
+\[
+ \theta=\frac{\pi s}{n+1/2},\quad z=x^2+\pi^2,\quad
+ M=\frac{2^{n+1} n!\ee^{x/2}}{z^{(n+1)/2}},\qquad
+ R=\sum_{h\ge1}\left(1+\frac{4\pi^2h(h+1)}{z}\right)^{-n/2}.
+\]
+The two power series in \eqref{series}, divided by $M$, are respectively
+\begin{equation}\label{pair}
+ \sin((n+1)\theta)+E_1,\qquad
+ \frac{\sqrt z}{4\cosh(x/2)}\bigl(\cos(n\theta)+E_2\bigr),
+ \qquad |E_1|,|E_2|\le R.
+\end{equation}
+Indeed, for $a=n,n-1$ periodize the function
+$f(u)=u_+^a\exp(-xu+\ii\pi u)$, where $u_+=\max(u,0)$.
+The Fourier coefficient at $k\in\mathbb Z$ is
+$a!/(x+(2k-1)\ii\pi)^{a+1}$ by integration.
+The periodization is continuous and the Fourier series converges
+absolutely, so they agree. In the first sum evaluate at $1/2$ and
+multiply by $-\ii\,2^n\ee^{x/2}$. In the second evaluate at $0$ and
+multiply by $n2^{n-1}/(1+\ee^{-x})$. Pairing terms $k=0,1$ yields
+\eqref{pair}, since $\arg(x+\ii\pi)=\theta$. The other pairs give the
+stated error bounds.
+
+Since $(n+1/2)\theta=\pi s$, the two trigonometric terms have exactly
+the signs specified in \eqref{sign}. Both absolute values are
+$\sin(\pi/4+\theta/2)$ if $r=1$, and $\sin(\pi/4-\theta/2)$ if $r=2$.
+It suffices to show
+\[
+ R+M^{-1}<\sin(\pi/4-\theta/2).
+\]
+For $x\ge3$, $x<\sqrt{13}(n+1/2)/\sqrt n$ gives $z<15n$. Thus
+\[
+ R\le\sum_{h\ge1}(1+5h/n)^{-n/2}
+ \le(1+5/n)^{-n/2}\left(1+\frac{2(n+5)}{5(n-2)}\right)<0.17.
+\]
+Here we integrated the decreasing summand after its first term.
+Both factors decrease with $n$. Also $M^{-1}$ increases with $x$ on
+$[3,\sqrt{13}(n+1/2)/\sqrt n]$ since $2(n+1)x\ge x^2+\pi^2$ there.
+Evaluating at the upper endpoint and using $n!\ge(n/\ee)^n$ gives
+\[
+ M^{-1}\le\frac{\sqrt{15n}}2\ee^{-\sqrt{13n}/2}
+       \left(\frac{\ee\sqrt{15}}{2\sqrt n}\right)^n<0.09.
+\]
+Both factors decrease for $n\ge20$ and the last estimate follows at
+20. As $\theta\le\arctan(\pi/3)$,
+$\sin(\pi/4-\theta/2)=\sqrt{(1-\sin\theta)/2}>1/3$.
+
+For $0<x\le3$, $z<19$ gives
+$R\le\sum_{h\ge1}(1+4h)^{-n/2}\le2\cdot5^{-n/2}$
+and $M^{-1}\le(5/2)(7/n)^n$.
+Since $\pi/2-\theta\ge\pi/(2n+1)$,
+\[
+ R+M^{-1}\le2\cdot5^{-n/2}+\tfrac52(7/n)^n
+ <\frac1{2n+1}\le\sin(\pi/4-\theta/2).
+\]
+The strict inequality follows at 20 and both terms on the left decrease
+even after multiplication by $2n+1$. This proves \eqref{sign}
+for $n\ge20$.
+
+\newpage
+\heading{Interlacing and the criterion}
+
+Write $P=P_n$ and $Q=Q_n$. The polynomials $B_n,C_n$ satisfy
+$t^n H(1/t)=H(t)$ by descent symmetry. Consequently
+$(1+v)^n H((v-1)/(v+1))$ is an even polynomial if $n$ is even
+and odd if $n$ is odd. Dividing by $2^n v^\eps$ gives $P$ or $Q$
+in $u=v^2$, of degree $m$. Their leading coefficients are
+$B_n(1)/2^n=n!$ and $C_n(1)/2^n=n!/2$.
+At $u=1$ one has $P(1)=1$ and $Q(1)=0$ by taking $t=0$.
+
+We will use $(-1)^m P(0)>1$, proved in Section~5.
+By Lemma~3, including the finite verification in Section~6, the
+images of the test points in $u$ decrease from $1$ towards $0$.
+On each pair $P+b$ has the same sign $(-1)^j$ and $Q$ changes sign.
+Thus $Q$ has one zero inside each pair and one at $1$.
+The polynomial $P+b$ has a zero between consecutive pairs, one
+between the last pair and zero, and one between the first pair and
+$1$, including $1$ itself for $b=-1$. For $m=1$ use the endpoint
+values alone. Degree counting proves simplicity and gives the order
+\[
+ 0<\alpha_1<\gamma_1<\cdots<\alpha_m\le\gamma_m=1
+\]
+for the respective roots $\alpha_j$ and $\gamma_j$.
+
+\result{Proof of Theorem 1.}
+In particular
+\[
+ H(u)=\frac{P(u)+b}{Q(u)}=2+\sum_{i=1}^{m}\frac{a_i}{u-\gamma_i},
+ \qquad a_i=\frac{P(\gamma_i)+b}{Q'(\gamma_i)} .
+\]
+Interlacing makes every $a_i$ positive, except $a_m=0$ for $b=-1$.
+If all residues vanish, then $m=1,b=-1$, so $F=(2-\lambda)C_3$
+and $L_3(-1)=2$. Otherwise $L_n(b)=H(0)<2$.
+Cancel any common factor at $1$. Between consecutive remaining
+poles $H$ decreases strictly from $+\infty$ to $-\infty$.
+For $\lambda<2$ the one additional solution of $H(u)=\lambda$
+lies left of the smallest pole, and is negative precisely when
+$\lambda>L_n(b)$. For $\lambda>2$ the additional solution is right
+of the largest pole. At $\lambda=2$ the degree drops by one since
+$\sum a_i>0$. Consequently, restoring any shared root at $1$,
+all finite roots of $P+b-\lambda Q$ are nonnegative except for one
+simple negative root exactly when $L_n(b)<\lambda<2$.
+
+To translate back, each finite root $\alpha$ contributes
+$(1+t)^2-\alpha(1-t)^2$ to $F$, apart from the factor $(1+t)^\eps$
+and a factor $(1-t)^2$ in the degree-drop case.
+Nonnegative $\alpha$ gives only real roots, including the linear
+case $\alpha=1$. Negative $\alpha$ gives a conjugate pair of distinct
+unit-modulus roots. \finish
+
+\newpage
+\heading{The location of the transition}
+
+For even $n=2m$, let $x\downarrow0$ in the paired Fourier series
+preceding \eqref{pair}, now with $\theta=\arg(x+\ii\pi)$ and all
+pairs included. Termwise convergence follows from summable bounds
+uniform for $0\le x\le1$. The resulting values are
+\[
+ (-1)^mP_n(0)=\frac{2^{n+2}n!}{\pi^{n+1}}
+      \sum_{h\ge0}\frac{(-1)^h}{(2h+1)^{n+1}},\qquad
+ (-1)^mQ_n(0)=\frac{2^n n!}{\pi^n}\sum_{h\ge0}\frac1{(2h+1)^n}.
+\]
+In particular $(-1)^m P_n(0)>1$ for $n\ge4$ by retaining the first
+two terms. In odd degree, using the recurrences in Section~6 at $-1$
+gives
+\[
+ P_n(0)=\frac{B_n'(-1)}{2^{n-1}}=-P_{n+1}(0),\qquad
+ Q_n(0)=\frac{C_n'(-1)}{2^{n-1}}=-\frac{n}{n+1}Q_{n+1}(0).
+\]
+This proves the required endpoint sign in every degree and gives
+$L_n(b)=(1+1/n)L_{n+1}(-b)$ for odd $n$.
+For even $n$ the formulas give, uniformly in $|b|\le1$,
+\[
+ L_n(b)=\frac4\pi\left(1-\frac43\,3^{-n}+O(5^{-n})\right).
+\]
+Indeed terms $h\ge2$ are bounded by their first absolute value plus
+an integral, and the normalized constant perturbation has order
+$O(\pi^{n+1}/(2^{n+2}n!))$. Hence the transition at $4/\pi$ is
+approached from opposite sides in the two parities.
+
+For even $n\ge6$ the two series differ from one by less than $0.002$
+by the same integral estimate, and $\pi^{n+1}/(2^{n+2}n!)<0.017$.
+Thus $L_n(b)>1$. At $n=4$ we have $L_4(b)=(5+b)/4\ge1$.
+This proves Corollary~2 by \eqref{classes} and Theorem~1 with
+$\lambda=1$, $b=\pm1$. In fact the whole segment $|b|\le1$ works.
+
+\heading{The finite part of Lemma 3}
+
+There is nothing to test at $n=3$. For $4\le n\le19$ the required
+points have the form $t=-100/q$ with integral $q>100$.
+Starting at $A_0=B_0=1$ and taking missing coefficients as zero, use
+\[
+ A_{i,k}=(k+1)A_{i-1,k}+(i-k)A_{i-1,k-1},\qquad
+ B_{i,k}=(2k+1)B_{i-1,k}+(2i-2k+1)B_{i-1,k-1}.
+\]
+Inserting the largest letter in a word with $k$ descents preserves
+the descent number in $k+1$ ordinary slots. For signed words inserting
+either sign into a descent slot preserves that number, as does
+appending the positive letter. All other insertions add one descent.
+
+\newpage
+The following compact list gives denominators $q$ in the order
+$t_{1,1},t_{1,2},t_{2,1},t_{2,2},\ldots$. Each row is one degree.
+\begin{center}
+\small
+\begin{tabular}{r|l}
+$n$& Denominators $q$ by pairs\\\hline
+4& (3239,372)\\
+5& (10897,987)\\
+6& (34104,2301) (1182,232)\\
+7& (104870,5093) (2257,454)\\
+8& (319531,10897) (4183,810) (608,186)\\
+9& (973785,22697) (7484,1391) (978,312)\\
+10& (2909371,46870) (13154,2301) (1517,494) (418,164)\\
+11& (8779434,95892) (22923,3754) (2301,753) (608,250)\\
+12& (26493388,194305) (39585,5963) (3436,1105) (874,366)\\
+ & (327,151)\\
+13& (79156772,393776) (67707,9397) (5093,1607) (1216,517)\\
+ & (450,216)\\
+14& (238869329,798071) (114691,14815) (7484,2301) (1687,718)\\
+ & (608,300) (276,142)\\
+15& (713693012,1601483) (194305,22923) (11005,3271) (2301,978)\\
+ & (810,402) (366,194)\\
+16& (2132369895,3213751) (329212,35487) (15881,4570) (3114,1313)\\
+ & (1065,532) (474,258) (244,136)\\
+17& (6434799593,6449185) (557804,54950) (22923,6390) (4224,1737)\\
+ & (1391,698) (608,336) (312,179)\\
+18& (19225876105,12941940) (935791,84262) (33102,8854) (5620,2301)\\
+ & (1788,898) (774,430) (396,232) (220,131)\\
+19& (41364894401,25971365) (1569928,127950) (47338,12152) (7484,3024)\\
+ & (2301,1149) (978,547) (494,294) (276,168)\\
+\end{tabular}
+\end{center}
+For each pair test \eqref{sign} after multiplying by $q^n$.
+This requires only integer arithmetic. For example, in degree four
+$B_4=1+76t+230t^2+76t^3+t^4$, $C_4=32t(1+4t+t^2)$, and
+the two tests are at $-100/3239$ and $-100/372$.
+The file \texttt{Certificate.lean} verifies all table entries, their
+order and the number of tests using kernel reduction. The program
+\texttt{check.py} generates the table independently by starting with
+$q=101$, iterating $q\mapsto q+\lfloor q/100\rfloor$ for 2050 steps
+and scanning this list backwards, accepting each first admissible point.
+This completes Lemma~3. \finish
+
+\newpage
+\heading{The maximal additive interval}
+
+In this section $n\ge4$, so $m\ge2$. Retain the notation of
+Section~4. The restriction $|b|\le1$ admits a sharp replacement.
+Define
+\[
+ c_n=\min\{-P(\gamma_i):Q'(\gamma_i)<0\}.
+\]
+This minimum is over a nonempty set, since $Q'(\gamma_{m-1})<0$.
+The strict interlacing statement at $b=1$ gives $c_n>1$.
+
+\result{Theorem 4.}
+For $-1\le b\le c_n$, the real-rootedness criterion of Theorem~1
+and its conclusion on the nonreal pair hold for all real $\lambda$.
+Outside this closed interval there exists a real $\lambda$ for which
+$F$ has at least four distinct nonreal roots off the unit circle.
+For all sufficiently large $n$, $c_n=-P(\gamma_{m-1})$, and
+\[
+ c_n=2(3/2)^n\left(1-2(5/6)^n+\tfrac43(3/4)^n
+                      -\tfrac12(2/3)^n+O((5/8)^n)\right).
+\]
+
+\noindent\emph{Proof.}
+In the partial fractions of Section~4 the residues are nonnegative
+exactly when $-1\le b\le c_n$. Indeed, at every positive-slope zero
+of $Q$ the value of $P$ is at least one by interlacing at $b=-1$,
+with equality only at $1$. The negative-slope conditions give $c_n$
+by definition. At least one residue is positive throughout the
+interval, since those at $\gamma_m$ and $\gamma_{m-1}$ cannot vanish
+simultaneously. The proof in Section~4 now applies after cancellation
+of all zero residues, as each shared root lies in $(0,1]$.
+
+For $b<-1$ the residues at $\gamma_m$ and $\gamma_{m-1}$ have
+opposite signs. For $b>c_n$ the last residue is positive while at
+least one is negative. For $y>0$ we have
+\[
+ -\frac{\operatorname{Im}H(x+\ii y)}{y}
+ =\sum_{i=1}^m\frac{a_i}{(x-\gamma_i)^2+y^2}.
+\]
+For sufficiently small $y$ the right side has opposite signs at
+two poles chosen as values of $x$. Thus $H(u)=\lambda$ for some
+nonreal $u$ and some real $\lambda$. This $u$ and its conjugate
+give four distinct nonreal roots in $t$. None lies on the unit
+circle, since $((1+t)/(1-t))^2$ is real there whenever defined.
+
+It remains to locate the minimum. By Section~4, $P$ has only real
+zeros and none between the two test values of $u$ in any pair.
+On that interval $\log|P|$ is concave, by its factorization into
+linear factors. Therefore $|P|$ at the intervening zero of $Q$ is
+at least the smaller endpoint magnitude.
+
+\newpage
+For every pair $j\ge2$, both endpoint magnitudes exceed $2^n/4$
+for all sufficiently large $n$, uniformly in $j$. Indeed the power
+series estimate of Section~3 gives
+\[
+ |P(u)|\ge \tfrac12\big((2j+1)\exp(-j/s)\big)^n,
+ \qquad (2j+1)\exp(-j/s)\ge 5\exp(-8/9)>2.
+\]
+The latter inequality follows by direct comparison at $j=2$ and
+$7/\ee>2$ thereafter. In the Fourier region, the estimates there
+give $|P(u)|\ge M/(5n)$ for sufficiently large $n$. This follows
+from the trigonometric lower bounds $1/3$ and $1/(2n+1)$ in the two
+ranges of $x$, using $R<0.17$ and $R\le2\cdot5^{-n/2}$, respectively.
+Uniformly,
+\[
+ M\ge \frac{2}{\sqrt{15n}}\left(\frac{2\sqrt n}{\ee\sqrt{15}}\right)^n,
+\]
+which suffices.
+
+For $j=1$ both arguments eventually belong to the power series
+region. Put $N=n-1$ and $t=-w=-2^{-N}v$. Dividing the second
+series in \eqref{series} by its nonzero prefactor and by $-w$ gives
+\[
+ 1-v+(3/4)^N v^2+O((1/2)^N)
+\]
+uniformly on $1/2\le v\le2$. The term indexed by $k\ge1$ has
+absolute value $(k/2^{k-1})^N v^{k-1}$, so the tail starting at
+$k=4$ is bounded by a geometric series. The displayed expression
+changes sign between the endpoints. These arguments lie inside the
+first pair for large $n$ since $4/5>\log2>4/7$, and the enclosed
+root is unique. It is the one corresponding to $\gamma_{m-1}$.
+Hence
+\[
+ v=1+(3/4)^N+O((9/16)^N).
+\]
+
+At this point the first series in \eqref{series} gives
+\[
+ \frac{-P(\gamma_{m-1})}{2(3/2)^n}
+ = v-2(5/6)^n v^2-\tfrac12(2/3)^n+O((7/12)^n).
+\]
+Indeed the terms beginning with $7^n w^3$ are bounded geometrically,
+and $(1+w)^{n+1}/S_n(-w)=1+O(2^{-n})$.
+Inserting the expansion of $v$ gives the stated result. This value
+is smaller than $2^n/4$ for all sufficiently large $n$, so the
+minimum is attained there. \finish
+
+\smallskip
+\noindent{\small\color{quiet}
+The Lean certificate verifies only the finite integer inequalities.
+The remaining arguments are written proofs. OpenAI ChatGPT/Codex
+assisted with the mathematics, code and writing. This draft is for
+independent review. No claim of priority is made.}
+
+\begin{thebibliography}{9}\small
+\bibitem{Bh}
+D. Bhattacharjee, \emph{The Catalan and Type D conjectures and the
+restricted Erd\H os--Ginzburg--Ziv constant}, preprint, version 3,
+9 December 2026.
+\href{https://www.preprints.org/manuscript/202611.3101}{Preprints.org 202611.3101}.
+\bibitem{DS}
+H. K. Dey and S. Sivasubramanian, \emph{Gamma positivity of the
+descent based Eulerian polynomial in positive elements of classical
+Weyl groups}, Electron. J. Combin. \textbf{27} (2020),
+\href{https://www.combinatorics.org/ojs/index.php/eljc/article/view/v27i3p20}{P3.20}.
+Earlier version \href{https://arxiv.org/abs/1812.01927}{arXiv:1812.01927}.
+\bibitem{Humphreys}
+J. E. Humphreys, \emph{Reflection Groups and Coxeter Groups},
+Cambridge University Press, 1990.
+\bibitem{Ma}
+S.-M. Ma, \emph{The half interlacing property among the types A, B
+and D Eulerian polynomials}, \href{https://arxiv.org/abs/2608.02357}{arXiv:2608.02357}, 2026.
+\bibitem{Schubr}
+S. Schubr, \emph{Real zeros of the two parity classes of Eulerian
+polynomials}, preprint, edition 2, 21 December 2026.
+\href{https://research.luminaryoddities.org/LO-2026-0678/v/2}{LO-2026-0678}.
+\end{thebibliography}
+\end{document}

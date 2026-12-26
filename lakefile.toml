@@ -1,0 +1,7 @@
+name = "typeDProof"
+version = "1.0.0"
+defaultTargets = ["TypeDProof"]
+
+[[lean_lib]]
+name = "TypeDProof"
+globs = ["Certificate"]
